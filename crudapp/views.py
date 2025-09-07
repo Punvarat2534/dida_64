@@ -25,6 +25,7 @@ def create(request):
     else:  
         form = CitizenForm()  
     return render(request,'create.html',{'form':form})  
+    
 def edit(request, pk, template_name='crudapp/edit.html'):
     citizen = get_object_or_404(citizen, pk=pk)
     form = CitizenForm(request.POST or None, instance=post)
